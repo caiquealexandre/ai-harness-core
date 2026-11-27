@@ -1,0 +1,17 @@
+skill	origem	limite
+preparar-ambiente	ambiente/preparar-ambiente-de-desenvolvimento.md	16492
+criar-projeto	desenvolvimento/criar-estrutura-do-projeto.md	3095
+desenvolver	desenvolvimento/prompt-principal-de-desenvolvimento.md	2329
+aplicar-design-system	design/aplicar-sistema-de-design.md	4106
+revisar-interface	design/revisar-interface-com-agent-browser.md	4349
+publicar	deploy/configurar-e-publicar-aplicacao.md	10223
+corrigir-bug	manutencao/investigar-e-corrigir-bug.md	3105
+sanear-projeto	manutencao/sanear-projeto.md	3490
+revisar-arquitetura	arquitetura/revisar-arquitetura.md	3325
+proteger-fluxos	testes/proteger-fluxos-principais.md	3755
+revisar-seguranca	seguranca/revisar-e-corrigir-seguranca.md	4859
+corrigir-lentidao	desempenho/investigar-e-corrigir-lentidao.md	3667
+avaliar-evolucao	planejamento/avaliar-evolucao-tecnica.md	3813
+avaliar-jev	planejamento/avaliar-adocao-do-jev.md	9432
+buscar-creditos-ia	dicas/buscar-creditos-de-ia.md	5123
+candidatar-startup-qatar	dicas/candidatar-startup-qatar.md	9733
