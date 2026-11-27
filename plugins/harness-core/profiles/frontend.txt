@@ -1,0 +1,23 @@
+# Interfaces, animações e experiências visuais.
+marketplace claude-plugins-official anthropics/claude-plugins-official
+marketplace ui-ux-pro-max-skill nextlevelbuilder/ui-ux-pro-max-skill
+marketplace gsap-skills greensock/gsap-skills
+plugin frontend-design@claude-plugins-official
+plugin ui-ux-pro-max@ui-ux-pro-max-skill
+plugin gsap-skills@gsap-skills
+skill vercel-labs/agent-skills vercel-react-best-practices
+skill vercel-labs/agent-skills web-design-guidelines
+skill emilkowalski/skills animate
+skill emilkowalski/skills improve-animations
+skill cloudai-x/threejs-skills threejs-animation
+skill cloudai-x/threejs-skills threejs-fundamentals
+skill cloudai-x/threejs-skills threejs-geometry
+skill cloudai-x/threejs-skills threejs-interaction
+skill cloudai-x/threejs-skills threejs-lighting
+skill cloudai-x/threejs-skills threejs-loaders
+skill cloudai-x/threejs-skills threejs-materials
+skill cloudai-x/threejs-skills threejs-postprocessing
+skill cloudai-x/threejs-skills threejs-shaders
+skill cloudai-x/threejs-skills threejs-textures
+skill marvellbrazil/my-agentic-skills holographic-ui
+skill wheresryan22/anatomy anatomy

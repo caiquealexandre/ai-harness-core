@@ -1,0 +1,12 @@
+# Ferramentas essenciais do harness.
+marketplace ai-harness-core caiquealexandre/ai-harness-core
+marketplace claude-plugins-official anthropics/claude-plugins-official
+marketplace leandro-plugins-registry leandrosilvaferreira/claude-plugins-registry
+marketplace caveman JuliusBrussee/caveman
+marketplace ponytail DietrichGebert/ponytail
+plugin harness-core@ai-harness-core
+plugin superpowers@claude-plugins-official
+plugin context7@claude-plugins-official
+plugin aia-harness@leandro-plugins-registry
+plugin caveman@caveman
+plugin ponytail@ponytail

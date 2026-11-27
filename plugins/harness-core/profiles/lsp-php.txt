@@ -1,0 +1,3 @@
+# Suporte de linguagem para php.
+marketplace claude-plugins-official anthropics/claude-plugins-official
+plugin php-lsp@claude-plugins-official

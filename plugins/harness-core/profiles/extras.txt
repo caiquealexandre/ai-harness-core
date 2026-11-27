@@ -1,0 +1,5 @@
+# Marketing e ferramentas complementares.
+marketplace marketingskills coreyhaines31/marketingskills
+plugin marketing-skills@marketingskills
+skill Agents365-ai/drawio-skill drawio-skill
+skill vercel-labs/skills find-skills

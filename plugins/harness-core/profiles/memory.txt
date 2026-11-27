@@ -1,0 +1,5 @@
+# Memória persistente e integração com Obsidian.
+marketplace thedotmack thedotmack/claude-mem
+marketplace obsidian-skills obsidianmd/obsidian-skills
+plugin claude-mem@thedotmack
+plugin obsidian@obsidian-skills

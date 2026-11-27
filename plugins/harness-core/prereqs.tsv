@@ -1,0 +1,9 @@
+nome	nivel	brew	apt	npm	oficial
+git	obrigatorio	git	git	-	https://git-scm.com/downloads
+claude	obrigatorio	--cask claude-code	-	@anthropic-ai/claude-code	curl -fsSL https://claude.ai/install.sh | bash
+node	recomendado	node	nodejs npm	-	https://nodejs.org/en/download
+gh	recomendado	gh	gh	-	https://cli.github.com
+uv	recomendado	uv	-	-	https://docs.astral.sh/uv/getting-started/installation/
+rtk	recomendado	rtk	-	-	https://www.rtk-ai.app/
+codex	recomendado	--cask codex	-	@openai/codex	https://github.com/openai/codex
+agent-browser	recomendado	agent-browser	-	agent-browser	https://agent-browser.dev/

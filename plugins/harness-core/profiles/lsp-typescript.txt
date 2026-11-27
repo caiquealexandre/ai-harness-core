@@ -1,0 +1,3 @@
+# Suporte de linguagem para typescript.
+marketplace claude-plugins-official anthropics/claude-plugins-official
+plugin typescript-lsp@claude-plugins-official

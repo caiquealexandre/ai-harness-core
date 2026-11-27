@@ -1,0 +1,13 @@
+# Revisão de código e fluxos de desenvolvimento.
+marketplace claude-plugins-official anthropics/claude-plugins-official
+marketplace hamel-review hamelsmu/claude-review-loop
+plugin code-review@claude-plugins-official
+plugin pr-review-toolkit@claude-plugins-official
+plugin security-guidance@claude-plugins-official
+plugin commit-commands@claude-plugins-official
+plugin feature-dev@claude-plugins-official
+plugin hookify@claude-plugins-official
+plugin claude-md-management@claude-plugins-official
+plugin claude-code-setup@claude-plugins-official
+plugin github@claude-plugins-official
+plugin review-loop@hamel-review

@@ -1,0 +1,3 @@
+# Suporte de linguagem para csharp.
+marketplace claude-plugins-official anthropics/claude-plugins-official
+plugin csharp-lsp@claude-plugins-official
