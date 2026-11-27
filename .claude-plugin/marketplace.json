@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-harness-core",
+  "description": "Toolkit for harness engineering with Claude Code: development skills, profile-based installer and templates.",
+  "owner": {
+    "name": "Caique Alexandre",
+    "url": "https://github.com/caiquealexandre"
+  },
+  "plugins": [
+    {
+      "name": "harness-core",
+      "description": "16 skills que guiam o ciclo de um projeto (preparar, criar, desenvolver, revisar, publicar, manter), mais setup por perfis e commit em português.",
+      "source": "./plugins/harness-core",
+      "category": "development",
+      "homepage": "https://github.com/caiquealexandre/ai-harness-core"
+    }
+  ]
+}
