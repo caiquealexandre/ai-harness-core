@@ -27,7 +27,9 @@ perfis escolhidos instalam.
 - macOS, Linux ou WSL: `bash "${CLAUDE_PLUGIN_ROOT}/scripts/install.sh" --check`
 - Windows nativo: confira cada linha de `prereqs.tsv` com `Get-Command <nome>`.
 
-Informe o que falta e como instalar cada item. Instale pré-requisito só se a pessoa pedir.
+Informe o que falta, como instalar cada item e o passo da coluna `depois` de `prereqs.tsv`,
+quando houver: o script só avisa desse passo, e você o roda só se a pessoa pedir. Instale
+pré-requisito só se a pessoa pedir.
 A confirmação do script exige um terminal de verdade, que você não tem aqui: pergunte no chat
 quais itens instalar e então rode `--with-prereqs --yes`, que usa Homebrew ou apt. O que não
 existir neles fica pendente, com o comando oficial para a pessoa rodar.

@@ -203,6 +203,10 @@ build your own, copy one and edit it.
 `--with-prereqs` installs the missing ones through Homebrew or apt, confirming one by one.
 Whatever those two do not carry stays pending, with the official command for you to run.
 
+When a tool asks for a step after it is installed, the installer tells you and leaves that
+step to you: Agent Browser only navigates after `agent-browser install`, which downloads the
+browser.
+
 ## Optional templates
 
 The `setup` skill offers two templates. They are merged into what you already have and
@@ -259,7 +263,7 @@ through the `/plugin` menu inside Claude Code.
 | The agent says `superpowers:brainstorming` is unavailable | Install the `core` profile; the skills do not simulate Superpowers |
 | `npx: command not found` when installing standalone skills | Install Node.js; plugins are installed even without it |
 | One item failed in the middle of the installation | The others carry on. Run it again: whatever is already in is skipped |
-| `revisar-interface` reports there is no browser | Install Agent Browser (`./install.sh --check` shows how) |
+| `revisar-interface` reports there is no browser | Install Agent Browser (`./install.sh --check` shows how) and run `agent-browser install`, which downloads the browser |
 | An LSP plugin is installed but shows no diagnostics | The language server is missing on the machine; the plugin tells you which one |
 
 ## Credits and license

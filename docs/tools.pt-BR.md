@@ -97,7 +97,7 @@ O instalador confere estes programas com `--check` e instala os ausentes com `--
 | uv | recomendado | Roda servidores MCP escritos em Python | [astral-sh/uv](https://github.com/astral-sh/uv) | Apache-2.0 ou MIT |
 | RTK | recomendado | Compacta a saída de comandos comuns antes de chegar ao agente | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | Apache-2.0 |
 | Codex CLI | recomendado | Segundo agente, usado pelos perfis `codex` e `review` | [openai/codex](https://github.com/openai/codex) | Apache-2.0 |
-| Agent Browser | recomendado | Navegação real em `revisar-interface` | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 |
+| Agent Browser | recomendado | Navegação real em `revisar-interface`; depois de instalar, rode `agent-browser install` para baixar o navegador | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 |
 
 ## O que ficou de fora
 

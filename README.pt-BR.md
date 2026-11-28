@@ -195,6 +195,9 @@ montar o seu, copie um deles e edite.
 `--with-prereqs` instala os ausentes via Homebrew ou apt, confirmando um por um. O que não
 existir neles fica pendente, com o comando oficial para você rodar.
 
+Quando a ferramenta pede um passo depois de instalada, o instalador avisa e deixa esse passo
+com você: o Agent Browser só navega depois de `agent-browser install`, que baixa o navegador.
+
 ## Modelos opcionais
 
 A skill `setup` oferece dois modelos. Eles são mesclados ao que você já tem, nunca
@@ -251,7 +254,7 @@ Os plugins de terceiros são independentes: atualize ou remova cada um pelo pró
 | O agente diz que `superpowers:brainstorming` não está disponível | Instale o perfil `core`; as skills não simulam o Superpowers |
 | `npx: command not found` ao instalar skills avulsas | Instale o Node.js; os plugins são instalados mesmo sem ele |
 | Um item falhou no meio da instalação | Os outros continuam. Rode de novo: o que já entrou é pulado |
-| `revisar-interface` informa que não há navegador | Instale o Agent Browser (`./install.sh --check` mostra como) |
+| `revisar-interface` informa que não há navegador | Instale o Agent Browser (`./install.sh --check` mostra como) e rode `agent-browser install`, que baixa o navegador |
 | Plugin de LSP instalado, mas sem diagnósticos | Falta o servidor de linguagem na máquina; o plugin informa qual |
 
 ## Créditos e licença

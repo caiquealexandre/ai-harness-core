@@ -97,7 +97,7 @@ The installer checks these programs with `--check` and installs the missing ones
 | uv | recommended | Runs MCP servers written in Python | [astral-sh/uv](https://github.com/astral-sh/uv) | Apache-2.0 or MIT |
 | RTK | recommended | Compacts the output of common commands before it reaches the agent | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | Apache-2.0 |
 | Codex CLI | recommended | Second agent, used by the `codex` and `review` profiles | [openai/codex](https://github.com/openai/codex) | Apache-2.0 |
-| Agent Browser | recommended | Real navigation in `revisar-interface` | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 |
+| Agent Browser | recommended | Real navigation in `revisar-interface`; after installing, run `agent-browser install` to download the browser | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 |
 
 ## What was left out
 

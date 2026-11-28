@@ -190,9 +190,29 @@ t19() {
   out=$(cd "$TMP/vazio" && AHC_REPO_URL="file://$TMP/repo" bash -s -- --list < "$ROOT/install.sh" 2>&1)
   [ "$?" = 0 ] && printf '%s\n' "$out" | grep -qx core && ! printf '%s\n' "$out" | grep -q COPIA-LOCAL
 }
+# Pré-requisito com passo pós-instalação (7ª coluna), como o `agent-browser install`.
+after_fixture() {
+  prereq_fixture
+  printf 'ahc-falso-quatro\trecomendado\tquatro\t-\t-\thttps://example.invalid\tahc-falso-quatro install\n' >> "$TMP/prereqs.tsv"
+}
+t20() {
+  # --check mostra o passo pós-instalação junto do comando, só para quem tem um.
+  after_fixture
+  run_prereqs --check
+  grep -q 'ahc-falso-quatro: ausente (recomendado). Para instalar: brew install quatro; depois rode: ahc-falso-quatro install$' "$TMP/out" &&
+    [ "$(grep -c 'depois rode' "$TMP/out")" = 1 ]
+}
+t21() {
+  # Depois de instalar, o passo pós-instalação é avisado e não é executado.
+  after_fixture
+  run_prereqs --with-prereqs --yes
+  [ "$status" = 0 ] && grep -q '^brew install quatro$' "$CALL_LOG" &&
+    grep -q '^! ahc-falso-quatro: falta um passo, rode: ahc-falso-quatro install$' "$TMP/out" &&
+    [ "$(grep -c 'falta um passo' "$TMP/out")" = 1 ] && [ "$(wc -l < "$CALL_LOG" | tr -d ' ')" = 3 ]
+}
 failures=0
 total=0
-for test in t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19; do
+for test in t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21; do
   total=$((total + 1))
   if "$test"; then printf '%s: OK\n' "$test"; else printf '%s: FALHOU\n' "$test"; failures=$((failures + 1)); fi
 done

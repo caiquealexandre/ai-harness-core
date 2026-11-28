@@ -169,26 +169,32 @@ manual_hint() {
 
 if [ "$check" = 1 ] || [ "$prereqs" = 1 ]; then
   # A tabela é lida pelo descritor 3: um instalador que leia a entrada padrão não consome as linhas seguintes.
-  while IFS=$'\t' read -r name level brew_arg apt_arg npm_arg official <&3 || [ -n "$name" ]; do
+  while IFS=$'\t' read -r name level brew_arg apt_arg npm_arg official after <&3 || [ -n "$name" ]; do
     official=${official%$'\r'}
+    after=${after%$'\r'}
     [ -n "$name" ] && [ "$name" != nome ] || continue
+    # Passo que a própria ferramenta pede depois de instalada. O script só avisa, nunca executa.
+    [ "$after" != - ] || after=
     binary=$name
     [ "$name" != claude ] || binary=$claude
     if command -v "$binary" >/dev/null 2>&1; then
       printf '= %s (já instalado)\n' "$name"; skipped=$((skipped + 1)); continue
     fi
     command_line=$(install_command "$brew_arg" "$apt_arg")
-    hint=${command_line:-$(manual_hint "$npm_arg" "$official")}
+    hint=${command_line:-$(manual_hint "$npm_arg" "$official")}${after:+; depois rode: $after}
     if [ "$prereqs" = 0 ]; then
       printf '! %s: ausente (%s). Para instalar: %s\n' "$name" "$level" "$hint"
     elif [ -z "$command_line" ]; then
       printf '! %s: pendente (%s). Instale à mão: %s\n' "$name" "$level" "$hint"
     elif [ "$dry" = 0 ] && ! confirm "Instalar $name com \"$command_line\"?"; then
-      printf '! %s: não instalado (%s). Comando: %s\n' "$name" "$level" "$command_line"
+      printf '! %s: não instalado (%s). Comando: %s\n' "$name" "$level" "$hint"
     else
       before=$installed
       run_command "$name" "$command_line" bash -o pipefail -c "$command_line"
       prereq_installed=$((prereq_installed + installed - before))
+      if [ -n "$after" ] && { [ "$dry" = 1 ] || [ "$installed" -gt "$before" ]; }; then
+        printf '! %s: falta um passo, rode: %s\n' "$name" "$after"
+      fi
       continue
     fi
     # Chegou aqui sem instalar: obrigatório ausente conta como falha.
