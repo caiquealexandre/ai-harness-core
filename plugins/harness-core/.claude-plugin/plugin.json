@@ -1,7 +1,7 @@
 {
   "name": "harness-core",
-  "version": "0.1.1",
-  "description": "16 skills que guiam o ciclo de um projeto (preparar, criar, desenvolver, revisar, publicar, manter), mais setup por perfis e commit em português.",
+  "version": "0.2.0",
+  "description": "14 skills que guiam o ciclo de um projeto (preparar, criar, desenvolver, revisar, publicar, manter), mais setup por perfis e commit em português.",
   "author": {
     "name": "Caique Alexandre",
     "url": "https://github.com/caiquealexandre"

@@ -1,6 +1,6 @@
 # harness-core
 
-Claude Code plugin from [ai-harness-core](../../README.md): 16 development skills,
+Claude Code plugin from [ai-harness-core](../../README.md): 14 development skills,
 a profile-based `setup` skill and `commit-pt`.
 
 ```
