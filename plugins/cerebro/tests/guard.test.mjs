@@ -89,6 +89,26 @@ test("libera git seguro", () => {
   assert.ok(allowed(guard("Bash", { command: `git add ${V}/daily/x.md && git commit -m "vault"` })));
 });
 
+test("nega Bash que sai de .obsidian com .. ou usa pasta de nome parecido", () => {
+  for (const command of [
+    `cat ${V}/.obsidian/../03-knowledge/x.md`,
+    `cat "${V}/.obsidian/a b/../../03-knowledge/x.md"`,
+    `cat ${V}/.obsidian-antigo/x.md`,
+  ]) {
+    assert.ok(denied(guard("Bash", { command })), command);
+  }
+});
+
+test("nega git que lê ou grava arquivo por opção", () => {
+  for (const command of [
+    `git diff --no-index /dev/null ${V}/03-knowledge/x.md`,
+    `git diff --output=${V}/03-knowledge/x.md`,
+    `git log --output ${V}/03-knowledge/x.md`,
+  ]) {
+    assert.ok(denied(guard("Bash", { command })), command);
+  }
+});
+
 test("libera o comando de setup do plugin", () => {
   assert.ok(allowed(guard("Bash", { command: SETUP })));
 });

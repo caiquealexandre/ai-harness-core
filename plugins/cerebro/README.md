@@ -61,6 +61,10 @@ Or with the installer of this repository: `./install.sh --profile cerebro`.
 | Before a file tool or shell command | Blocks direct access to the vault's files and names the server tool to use instead. `.obsidian/`, reading `daily/` and plain git commands are allowed |
 | Session end | If the session had at least 4 turns of conversation (local commands do not count), a background call to `sonnet` decides whether it is worth logging and, if so, appends one entry to today's daily note |
 
+The guard steers the model towards the server. It is not a security boundary: for shell
+commands it looks for the vault's path in the command text, so a command written to get
+around it passes (a relative path run from inside the vault, for example).
+
 Two skills come with it. `cerebro:protocolo` holds the vault rules (how to search, the
 entry format, how to write an atomic note, how to compile daily notes) and the model loads
 it when needed. `/cerebro:setup` is the one you call.
@@ -151,6 +155,11 @@ dedicated vault is the simplest setup.
   (`~/.claude/plugins/data/cerebro-ai-harness-core/log/<project>/pending/`) and the next
   session says how many there are. They contain conversation text and only your user can
   read them. Delete the files when you no longer want them.
+- The daily entry is written by a model from the text of the session. If the session read
+  third-party content (a web page, a file), instructions hidden in it can influence what
+  gets logged. The logger has one tool, appending to the daily note, and receives the
+  transcript marked as data. That lowers the risk without removing it: read the daily note
+  before promoting anything from it to a note.
 - The server's code comes from GitHub, pinned to a commit.
 
 ## Turning things off

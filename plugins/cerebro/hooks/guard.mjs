@@ -18,6 +18,8 @@ import { emit, expandHome, isSubsession, readEvent, vaultStatus } from "./lib.mj
 const READ_ONLY_TOOLS = new Set(["Read", "Grep", "Glob"]);
 const DANGEROUS_CHAR_RE = /[`<>\\\n\r$]/;
 const SAFE_GIT_SUBCOMMAND_RE = /^\s*git\s+(add|status|diff|commit|push|log)\b/;
+// Opções com que o git lê ou grava um arquivo qualquer, fora do repositório.
+const FILE_GIT_OPTION_RE = /(^|\s)--(output|no-index)(?=[=\s]|$)/;
 const RTK_PREFIX_RE = /^\s*rtk\s+/;
 
 const posix = (p) => p.replace(/\\/g, "/");
@@ -35,9 +37,23 @@ function mentions(text, needle) {
   return false;
 }
 
+/** Tira `needle` do texto onde ele é o caminho inteiro, e não o começo de outro nome. */
+function strip(text, needle) {
+  let out = "";
+  let from = 0;
+  for (let at = text.indexOf(needle); at !== -1; at = text.indexOf(needle, from)) {
+    const end = at + needle.length;
+    const whole = text[end] === undefined || !NAME_CHAR_RE.test(text[end]);
+    out += text.slice(from, whole ? at : end);
+    from = end;
+  }
+  return out + text.slice(from);
+}
+
 /** Só git de leitura e de registro, sem redirecionamento, substituição nem segundo plano. */
 function isSafeGit(command) {
   if (DANGEROUS_CHAR_RE.test(command)) return false;
+  if (FILE_GIT_OPTION_RE.test(command)) return false;
   if (command.replace(/&&/g, "").includes("&")) return false;
   const segments = command
     .split(/&&|;|\|/)
@@ -119,8 +135,12 @@ function main() {
     for (const needle of [...needles]) {
       if (needle.includes(" ")) needles.push(needle.replace(/ /g, "\\ "));
     }
+    // Caminho dentro de .obsidian/ é liberado e sai do texto. Com `..` no comando nada sai:
+    // `.obsidian/../nota.md` aponta para fora de lá.
     let text = rawCommand;
-    for (const needle of needles) text = text.split(`${needle}/.obsidian`).join("");
+    if (!rawCommand.includes("..")) {
+      for (const needle of needles) text = strip(text, `${needle}/.obsidian`);
+    }
     commandHit = needles.some((needle) => mentions(text, needle)) && !isSafeGit(rawCommand) && !isSetup(rawCommand);
   }
 

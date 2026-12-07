@@ -1,6 +1,6 @@
 {
   "name": "cerebro",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Segundo cérebro em Obsidian para o Claude Code: índice do vault a cada sessão, registro automático ao fim da sessão, guarda de acesso, servidor MCP e esqueleto de vault.",
   "author": {
     "name": "Caique Alexandre",

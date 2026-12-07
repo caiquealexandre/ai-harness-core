@@ -61,6 +61,10 @@ Ou pelo instalador deste repositório: `./install.sh --profile cerebro`.
 | Antes de uma ferramenta de arquivo ou de um comando | Barra o acesso direto aos arquivos do vault e diz qual ferramenta do servidor usar. `.obsidian/`, leitura de `daily/` e comandos simples de git passam |
 | Fim da sessão | Se a sessão teve pelo menos 4 turnos de conversa (comando local não conta), uma chamada ao `sonnet` em segundo plano decide se ela vale um registro e, se vale, acrescenta uma entrada à daily do dia |
 
+A guarda orienta o modelo a usar o servidor. Não é barreira de segurança: em comando de
+shell ela procura o caminho do vault no texto, então um comando escrito para contorná-la
+passa (um caminho relativo rodado de dentro do vault, por exemplo).
+
 Duas skills vêm junto. A `cerebro:protocolo` guarda as regras do vault (como buscar, o
 formato da entrada, como escrever uma nota atômica, como compilar as dailies), e o modelo a
 carrega quando precisa. A `/cerebro:setup` é a que você chama.
@@ -151,6 +155,11 @@ arranjo mais simples.
   (`~/.claude/plugins/data/cerebro-ai-harness-core/log/<projeto>/pending/`), e a sessão
   seguinte diz quantos são. Eles contêm texto da conversa e só o seu usuário consegue
   ler. Apague os arquivos quando não quiser mais.
+- A entrada da daily é escrita por um modelo a partir do texto da sessão. Se a sessão leu
+  conteúdo de terceiros (uma página, um arquivo), instruções escondidas nele podem
+  influenciar o que é registrado. O registrador tem uma ferramenta só, a de acrescentar à
+  daily, e recebe a transcrição marcada como dado. Isso reduz o risco, não o elimina: leia
+  a daily antes de promover algo dela a nota.
 - O código do servidor vem do GitHub, fixado por commit.
 
 ## Como desligar
