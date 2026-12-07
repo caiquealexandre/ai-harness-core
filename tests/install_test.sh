@@ -82,8 +82,8 @@ t8() {
     commit=$(printf 'fixture\n' | git -c user.name=Teste -c user.email=teste@example.invalid commit-tree "$tree") || exit 1
     git update-ref HEAD "$commit"
   ) || return 1
-  AHC_REPO_URL="file://$TMP/repo" bash "$TMP/fora/install.sh" --list < /dev/null > "$TMP/out" 2>&1
-  [ "$?" = 0 ] && grep -qx core "$TMP/out"
+  AHC_REPO_URL="file://$TMP/repo" bash "$TMP/fora/install.sh" --list < /dev/null > "$TMP/out" 2>&1 &&
+    grep -qx core "$TMP/out"
 }
 t9() {
   run --dry-run --profile all --yes
@@ -94,7 +94,7 @@ t9() {
     [ -n "$id" ] && grep -Fq "+ claude plugin install $id --scope user" "$TMP/out" || return 1
     count=$((count + 1))
   done
-  [ "$count" = 11 ] && [ "$(grep -c '^+ claude plugin marketplace add anthropics/claude-plugins-official$' "$TMP/out")" = 1 ]
+  [ "$count" = 12 ] && [ "$(grep -c '^+ claude plugin marketplace add anthropics/claude-plugins-official$' "$TMP/out")" = 1 ]
 }
 t10() {
   NPX_BIN="$TMP/inexistente" run --profile extras --yes
@@ -149,10 +149,12 @@ printf 'brew %s\n' "$*" >> "$CALL_LOG"
 cat > /dev/null
 FAKE
   chmod +x "$TMP/pbin/brew"
-  printf 'nome\tnivel\tbrew\tapt\tnpm\toficial\n' > "$TMP/prereqs.tsv"
-  printf 'ahc-falso-um\trecomendado\tum\t-\t-\thttps://example.invalid\n' >> "$TMP/prereqs.tsv"
-  printf 'ahc-falso-dois\tobrigatorio\tdois\t-\t-\thttps://example.invalid\n' >> "$TMP/prereqs.tsv"
-  printf 'ahc-falso-tres\trecomendado\t-\t-\tpacote-npm\thttps://example.invalid\n' >> "$TMP/prereqs.tsv"
+  {
+    printf 'nome\tnivel\tbrew\tapt\tnpm\toficial\n'
+    printf 'ahc-falso-um\trecomendado\tum\t-\t-\thttps://example.invalid\n'
+    printf 'ahc-falso-dois\tobrigatorio\tdois\t-\t-\thttps://example.invalid\n'
+    printf 'ahc-falso-tres\trecomendado\t-\t-\tpacote-npm\thttps://example.invalid\n'
+  } > "$TMP/prereqs.tsv"
   : > "$CALL_LOG"
 }
 run_prereqs() {
@@ -187,8 +189,8 @@ t19() {
   [ -d "$TMP/repo/.git" ] || return 1
   mkdir -p "$TMP/vazio/plugins/harness-core/scripts"
   printf '#!/bin/bash\necho COPIA-LOCAL\n' > "$TMP/vazio/plugins/harness-core/scripts/install.sh"
-  out=$(cd "$TMP/vazio" && AHC_REPO_URL="file://$TMP/repo" bash -s -- --list < "$ROOT/install.sh" 2>&1)
-  [ "$?" = 0 ] && printf '%s\n' "$out" | grep -qx core && ! printf '%s\n' "$out" | grep -q COPIA-LOCAL
+  out=$(cd "$TMP/vazio" && AHC_REPO_URL="file://$TMP/repo" bash -s -- --list < "$ROOT/install.sh" 2>&1) &&
+    printf '%s\n' "$out" | grep -qx core && ! printf '%s\n' "$out" | grep -q COPIA-LOCAL
 }
 # Pré-requisito com passo pós-instalação (7ª coluna), como o `agent-browser install`.
 after_fixture() {

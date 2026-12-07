@@ -1,0 +1,3 @@
+# Segundo cérebro em Obsidian: memória entre projetos.
+marketplace ai-harness-core caiquealexandre/ai-harness-core
+plugin cerebro@ai-harness-core

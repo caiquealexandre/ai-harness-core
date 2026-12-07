@@ -1,0 +1,26 @@
+{
+  "name": "cerebro",
+  "version": "0.1.0",
+  "description": "Segundo cérebro em Obsidian para o Claude Code: índice do vault a cada sessão, registro automático ao fim da sessão, guarda de acesso, servidor MCP e esqueleto de vault.",
+  "author": {
+    "name": "Caique Alexandre",
+    "url": "https://github.com/caiquealexandre"
+  },
+  "homepage": "https://github.com/caiquealexandre/ai-harness-core",
+  "repository": "https://github.com/caiquealexandre/ai-harness-core",
+  "license": "MIT",
+  "userConfig": {
+    "vault_path": {
+      "type": "directory",
+      "title": "Pasta do vault",
+      "description": "Pasta do vault Obsidian usado como memória. Se ainda não existe, /cerebro:setup cria.",
+      "required": true
+    },
+    "session_log": {
+      "type": "boolean",
+      "title": "Registrar ao fim da sessão",
+      "description": "Resume cada sessão na daily do vault com uma chamada ao modelo sonnet em segundo plano.",
+      "default": true
+    }
+  }
+}

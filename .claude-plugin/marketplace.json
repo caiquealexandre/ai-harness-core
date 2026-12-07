@@ -13,6 +13,13 @@
       "source": "./plugins/harness-core",
       "category": "development",
       "homepage": "https://github.com/caiquealexandre/ai-harness-core"
+    },
+    {
+      "name": "cerebro",
+      "description": "Segundo cérebro em Obsidian para o Claude Code: índice do vault a cada sessão, registro automático ao fim da sessão, guarda de acesso, servidor MCP e esqueleto de vault.",
+      "source": "./plugins/cerebro",
+      "category": "productivity",
+      "homepage": "https://github.com/caiquealexandre/ai-harness-core"
     }
   ]
 }

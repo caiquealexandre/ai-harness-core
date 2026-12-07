@@ -1,0 +1,110 @@
+{
+  "colorGroups": [
+    {
+      "query": "tag:#stack",
+      "color": {
+        "a": 1,
+        "rgb": 5099745
+      }
+    },
+    {
+      "query": "tag:#projeto",
+      "color": {
+        "a": 1,
+        "rgb": 2541274
+      }
+    },
+    {
+      "query": "tag:#padrao",
+      "color": {
+        "a": 1,
+        "rgb": 51283
+      }
+    },
+    {
+      "query": "tag:#decisao",
+      "color": {
+        "a": 1,
+        "rgb": 2718207
+      }
+    },
+    {
+      "query": "tag:#armadilha",
+      "color": {
+        "a": 1,
+        "rgb": 16732754
+      }
+    },
+    {
+      "query": "tag:#ambiente",
+      "color": {
+        "a": 1,
+        "rgb": 16732754
+      }
+    },
+    {
+      "query": "tag:#gotcha",
+      "color": {
+        "a": 1,
+        "rgb": 16732754
+      }
+    },
+    {
+      "query": "tag:#seguranca",
+      "color": {
+        "a": 1,
+        "rgb": 16739584
+      }
+    },
+    {
+      "query": "tag:#preferencia",
+      "color": {
+        "a": 1,
+        "rgb": 11141375
+      }
+    },
+    {
+      "query": "tag:#area",
+      "color": {
+        "a": 1,
+        "rgb": 16744619
+      }
+    },
+    {
+      "query": "path:daily",
+      "color": {
+        "a": 1,
+        "rgb": 9342606
+      }
+    },
+    {
+      "query": "path:03-knowledge",
+      "color": {
+        "a": 1,
+        "rgb": 12962537
+      }
+    },
+    {
+      "query": "path:01-projects",
+      "color": {
+        "a": 1,
+        "rgb": 47316
+      }
+    },
+    {
+      "query": "path:02-areas",
+      "color": {
+        "a": 1,
+        "rgb": 16744619
+      }
+    },
+    {
+      "query": "path:04-resources",
+      "color": {
+        "a": 1,
+        "rgb": 16766287
+      }
+    }
+  ],
+  "showTags": true
+}
