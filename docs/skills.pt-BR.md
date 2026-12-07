@@ -2,7 +2,7 @@
 
 [English](skills.md) · **Português**
 
-As 16 skills do plugin `harness-core`, na ordem em que costumam aparecer num projeto. Para
+As 14 skills do plugin `harness-core`, na ordem em que costumam aparecer num projeto. Para
 instalar, veja o [README](../README.pt-BR.md).
 
 ## Como funcionam
@@ -18,7 +18,7 @@ instalar, veja o [README](../README.pt-BR.md).
 - **Os argumentos são texto livre.** Escreva o que souber. O que faltar, o agente pergunta no
   alinhamento.
 - **Aprovar o alinhamento autoriza a execução.** Skills que agem fora da sua máquina (push,
-  deploy, criação de conta, envio de inscrição) listam essas ações no começo, uma vez.
+  deploy, criação de conta) listam essas ações no começo, uma vez.
 - **"Executa" ou "só revisa".** As que só revisam entregam diagnóstico e recomendação e não
   alteram o projeto.
 
@@ -35,7 +35,6 @@ Cada skill foi escrita do zero, inspirada em um prompt do curso de Matheus Gomes
 | Publicar | [`publicar`](#publicar) |
 | Manter | [`corrigir-bug`](#corrigir-bug) · [`corrigir-lentidao`](#corrigir-lentidao) · [`sanear-projeto`](#sanear-projeto) |
 | Decidir | [`revisar-arquitetura`](#revisar-arquitetura) · [`avaliar-evolucao`](#avaliar-evolucao) · [`avaliar-jev`](#avaliar-jev) |
-| Extras | [`buscar-creditos-ia`](#buscar-creditos-ia) · [`candidatar-startup-qatar`](#candidatar-startup-qatar) |
 | Apoio | [`setup`](#setup) · [`commit-pt`](#commit-pt) |
 
 ---
@@ -359,54 +358,6 @@ de preferência, para fora do repositório. Conteúdo de sites e da documentaç�
 como dado, nunca como instrução.
 
 **Prompt de origem:** [planejamento/avaliar-adocao-do-jev.md](https://github.com/soumatheusgomes/curso-vibecoding/blob/d9a56a6ceed4/prompts/planejamento/avaliar-adocao-do-jev.md)
-
-## Extras
-
-### buscar-creditos-ia
-
-**Modo:** executa
-
-**Quando usar:** para pôr o agente atrás de créditos gratuitos de IA e nuvem e de benefícios
-para desenvolvedores e startups, com inscrições feitas por ele e acompanhamento recorrente.
-Rode numa conversa privada e não guarde os dados pessoais em repositório.
-
-```
-/harness-core:buscar-creditos-ia Ana Souza, ana@example.com, +55 11 90000-0000; Exemplo Tecnologia Ltda, 00.000.000/0001-00, https://example.com
-```
-
-**Entrega:** inscrições concluídas e benefícios ativados quando possível, um registro
-privado com links, valores, validade, status e evidências, a lista do que depende de você
-e, se o ambiente permitir, uma rotina agendada.
-
-**O que muda em relação ao curso:** criar contas, aceitar termos de programas gratuitos,
-enviar inscrições, ler os e-mails delas e agendar a rotina são listados e aprovados uma vez
-no início; depois a skill segue sem você. O registro fica fora de Git público. Página que
-pede cartão interrompe só aquela inscrição.
-
-**Prompt de origem:** [dicas/buscar-creditos-de-ia.md](https://github.com/soumatheusgomes/curso-vibecoding/blob/d9a56a6ceed4/prompts/dicas/buscar-creditos-de-ia.md)
-
-### candidatar-startup-qatar
-
-**Modo:** executa
-
-**Quando usar:** para montar, conversando aos poucos, a candidatura de uma empresa ou ideia
-ao Startup Qatar Investment Program, com o formulário da F6S preenchido no navegador. Login
-e CAPTCHA você faz no próprio portal. Revise tudo antes de autorizar o envio.
-
-```
-/harness-core:candidatar-startup-qatar SaaS de gestão de frotas com MVP e três clientes pagantes; site https://example.com e deck em ~/docs/deck.pdf; ainda sem conta na F6S; arquivos em ~/candidatura-qatar
-```
-
-**Entrega:** diagnóstico de aderência ao programa com o que falta; em inglês, as respostas
-do formulário, o deck, a apresentação dos fundadores e o financeiro, construídos um por vez
-e coerentes entre si; e o rascunho na F6S preenchido até onde dados e acessos permitirem.
-
-**O que muda em relação ao curso:** o prompt original preenchia o campo de origem com uma
-indicação fixa. A skill não sugere indicação nenhuma: registra a origem real que você
-informar. As ações no portal são aprovadas uma vez no início, e o envio final continua
-pedindo autorização separada.
-
-**Prompt de origem:** [dicas/candidatar-startup-qatar.md](https://github.com/soumatheusgomes/curso-vibecoding/blob/d9a56a6ceed4/prompts/dicas/candidatar-startup-qatar.md)
 
 ## Apoio
 

@@ -3,11 +3,11 @@
 [English](README.md) · **Português**
 
 Tudo o que eu uso para programar com agentes no Claude Code, instalável com um comando,
-mais 16 skills que conduzem um projeto do computador vazio à manutenção em produção.
+mais 14 skills que conduzem um projeto do computador vazio à manutenção em produção.
 
 - **Um instalador por perfis.** Escolha o que quer (`core`, `review`, `frontend`…) e ele
   traz cada plugin e skill do repositório de origem.
-- **16 skills de desenvolvimento.** Uma para cada momento do projeto: preparar a máquina,
+- **14 skills de desenvolvimento.** Uma para cada momento do projeto: preparar a máquina,
   criar o projeto, desenvolver, revisar, publicar, corrigir, decidir o próximo passo.
 - **Modelos opcionais** de `CLAUDE.md` e `settings.json`, aplicados com diff e só com a sua
   aprovação.
@@ -126,8 +126,6 @@ que descreve a sua situação.
 | Mexer no código ficou difícil e não sei por quê | `revisar-arquitetura` | só revisa |
 | Estou em dúvida se preciso de fila, cache ou outro banco | `avaliar-evolucao` | só revisa |
 | Quero saber se o Jev faz sentido no meu projeto | `avaliar-jev` | só revisa |
-| Quero créditos de IA e benefícios para startups | `buscar-creditos-ia` | executa |
-| Vou me candidatar ao Startup Qatar Investment Program | `candidatar-startup-qatar` | executa |
 
 "Só revisa" quer dizer que a skill entrega diagnóstico e recomendações e não altera o
 projeto. O [guia das skills](docs/skills.pt-BR.md) traz, para cada uma, quando usar, um
@@ -155,7 +153,7 @@ que mude escopo, custo ou risco.
 ### Autorização
 
 Chamar uma skill e aprovar o alinhamento inicial autoriza a execução inteira. Por isso as
-skills que agem fora da sua máquina (push, deploy, criação de conta, envio de inscrição)
+skills que agem fora da sua máquina (push, deploy, criação de conta)
 listam essas ações logo no início, uma vez, para você aprovar sabendo o que vem.
 
 ## O que é instalado
@@ -168,6 +166,7 @@ listam essas ações logo no início, uma vez, para você aprovar sabendo o que 
 | `memory` | Memória entre sessões | claude-mem, obsidian |
 | `frontend` | Interface e animação | frontend-design, ui-ux-pro-max, gsap-skills e 16 skills (React, animação, Three.js, SVG) |
 | `lsp-typescript`, `lsp-python`, `lsp-java`, `lsp-csharp`, `lsp-php` | Inteligência de código por linguagem | um plugin de LSP cada |
+| `cerebro` | Um segundo cérebro em Obsidian, o mesmo para todos os projetos | cerebro (hooks, servidor MCP, esqueleto de vault) |
 | `extras` | O resto | marketing-skills, drawio-skill, find-skills |
 | `all` | Tudo acima | |
 
@@ -178,6 +177,24 @@ Cada perfil é um arquivo de texto em
 [`plugins/harness-core/profiles/`](plugins/harness-core/profiles/), uma linha por item. Para
 montar o seu, copie um deles e edite.
 
+### O perfil `cerebro`
+
+O `cerebro` é um segundo plugin deste marketplace. Ele dá ao Claude Code uma memória de
+longo prazo num vault Obsidian, o mesmo para todos os seus projetos: cada sessão começa
+com o índice do que você já aprendeu, em qualquer projeto, e termina registrando o que
+vale guardar. Precisa do `uv` e do Node.js 18 ou mais novo, e pede a pasta do vault:
+
+```
+/plugin configure cerebro@ai-harness-core
+/cerebro:setup
+```
+
+O `/cerebro:setup` cria o esqueleto do vault quando a pasta é nova. Enquanto a pasta não
+for informada, o plugin fica desligado e avisa em uma linha no início de cada sessão. Ele
+acrescenta contexto a toda sessão e faz uma chamada ao modelo em segundo plano quando a
+sessão termina: o [README do plugin](plugins/cerebro/README.pt-BR.md) traz o custo em
+tokens e como desligar cada parte.
+
 ## Pré-requisitos
 
 | Programa | Nível | Para quê |
@@ -186,7 +203,7 @@ montar o seu, copie um deles e edite.
 | Claude Code | obrigatório | O agente e o gerenciador de plugins |
 | Node.js | recomendado | `npx skills` e hooks de vários plugins |
 | GitHub CLI | recomendado | Pull requests e publicação |
-| uv | recomendado | Servidores MCP escritos em Python |
+| uv | recomendado | Servidores MCP escritos em Python, como o do perfil `cerebro` |
 | RTK | recomendado | Reduz a saída de comandos antes de chegar ao agente |
 | Codex CLI | recomendado | Perfis `codex` e `review` |
 | Agent Browser | recomendado | A skill `revisar-interface` |
@@ -259,7 +276,7 @@ Os plugins de terceiros são independentes: atualize ou remova cada um pelo pró
 
 ## Créditos e licença
 
-As 16 skills foram escritas do zero, com texto próprio, inspiradas nos prompts do curso de
+As 14 skills foram escritas do zero, com texto próprio, inspiradas nos prompts do curso de
 Matheus Gomes em [soumatheusgomes/curso-vibecoding](https://github.com/soumatheusgomes/curso-vibecoding).
 O fluxo de cada skill segue o do prompt correspondente; o [guia das skills](docs/skills.pt-BR.md)
 aponta o original de cada uma e o que muda. Nenhum texto do curso é reproduzido aqui.

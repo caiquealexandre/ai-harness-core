@@ -2,7 +2,7 @@
 
 **English** · [Português](skills.pt-BR.md)
 
-The 16 skills of the `harness-core` plugin, in the order they usually show up in a project.
+The 14 skills of the `harness-core` plugin, in the order they usually show up in a project.
 To install them, see the [README](../README.md).
 
 The skills are written in Brazilian Portuguese and keep their Portuguese names. They
@@ -22,7 +22,7 @@ Portuguese. You can write your request in any language.
 - **Arguments are free text.** Write what you know. Whatever is missing, the agent asks
   during alignment.
 - **Approving the alignment authorizes the run.** Skills that act outside your machine
-  (push, deploy, account creation, form submission) list those actions at the start, once.
+  (push, deploy, account creation) list those actions at the start, once.
 - **"Executes" or "reviews only".** Review-only skills deliver a diagnosis and a
   recommendation and do not change the project.
 
@@ -39,7 +39,6 @@ Each skill was written from scratch, inspired by a prompt from Matheus Gomes's c
 | Deploy | [`publicar`](#publicar) |
 | Maintain | [`corrigir-bug`](#corrigir-bug) · [`corrigir-lentidao`](#corrigir-lentidao) · [`sanear-projeto`](#sanear-projeto) |
 | Decide | [`revisar-arquitetura`](#revisar-arquitetura) · [`avaliar-evolucao`](#avaliar-evolucao) · [`avaliar-jev`](#avaliar-jev) |
-| Extras | [`buscar-creditos-ia`](#buscar-creditos-ia) · [`candidatar-startup-qatar`](#candidatar-startup-qatar) |
 | Support | [`setup`](#setup) · [`commit-pt`](#commit-pt) |
 
 ---
@@ -363,55 +362,6 @@ preferably, outside the repository. Content from websites and documentation is t
 data, never as instructions.
 
 **Source prompt:** [planejamento/avaliar-adocao-do-jev.md](https://github.com/soumatheusgomes/curso-vibecoding/blob/d9a56a6ceed4/prompts/planejamento/avaliar-adocao-do-jev.md)
-
-## Extras
-
-### buscar-creditos-ia
-
-*Find AI credits.* **Mode:** executes
-
-**When to use:** to send the agent after free AI and cloud credits and benefits for
-developers and startups, with applications filed by the agent and recurring follow-up. Run
-it in a private conversation and do not store personal data in a repository.
-
-```
-/harness-core:buscar-creditos-ia Ana Souza, ana@example.com, +55 11 90000-0000; Example Tech Ltd, https://example.com
-```
-
-**Delivers:** applications completed and benefits activated where possible, a private
-record with links, amounts, validity, status and evidence, the list of what depends on you
-and, if the environment allows it, a scheduled routine.
-
-**What changes from the course:** creating accounts, accepting the terms of free programs,
-submitting applications, reading their emails and scheduling the routine are listed and
-approved once at the start; after that the skill carries on without you. The record stays
-out of public Git. A page that asks for a card interrupts only that application.
-
-**Source prompt:** [dicas/buscar-creditos-de-ia.md](https://github.com/soumatheusgomes/curso-vibecoding/blob/d9a56a6ceed4/prompts/dicas/buscar-creditos-de-ia.md)
-
-### candidatar-startup-qatar
-
-*Apply to Startup Qatar.* **Mode:** executes
-
-**When to use:** to build, step by step in conversation, the application of a company or
-idea to the Startup Qatar Investment Program, with the F6S form filled in the browser. You
-handle login and CAPTCHA in the portal yourself. Review everything before authorizing the
-submission.
-
-```
-/harness-core:candidatar-startup-qatar fleet management SaaS with an MVP and three paying customers; site https://example.com and deck at ~/docs/deck.pdf; no F6S account yet; files in ~/qatar-application
-```
-
-**Delivers:** a fit assessment for the program with what is missing; in English, the form
-answers, the deck, the founders' presentation and the financials, built one at a time and
-consistent with each other; and the F6S draft filled as far as data and access allow.
-
-**What changes from the course:** the original prompt filled the referral field with a
-fixed referral. The skill suggests no referral at all: it records the real source you
-provide. Actions in the portal are approved once at the start, and the final submission
-still requires a separate authorization.
-
-**Source prompt:** [dicas/candidatar-startup-qatar.md](https://github.com/soumatheusgomes/curso-vibecoding/blob/d9a56a6ceed4/prompts/dicas/candidatar-startup-qatar.md)
 
 ## Support
 

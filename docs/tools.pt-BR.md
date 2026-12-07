@@ -13,7 +13,7 @@ repositório não declara uma: você pode instalar e usar, mas os direitos são 
 
 | Ferramenta | O que faz | Por que está no perfil | Origem | Licença |
 | --- | --- | --- | --- | --- |
-| harness-core | As 16 skills deste toolkit, `setup` e `commit-pt` | É o próprio toolkit | [caiquealexandre/ai-harness-core](https://github.com/caiquealexandre/ai-harness-core) | MIT |
+| harness-core | As 14 skills deste toolkit, `setup` e `commit-pt` | É o próprio toolkit | [caiquealexandre/ai-harness-core](https://github.com/caiquealexandre/ai-harness-core) | MIT |
 | superpowers | Fluxo de trabalho disciplinado: alinhamento antes de construir, planos, TDD, revisão, verificação antes de concluir | Toda skill do toolkit começa por `superpowers:brainstorming` | [obra/superpowers](https://github.com/obra/superpowers) | MIT |
 | aia-harness | Lê o projeto e monta o harness do Claude Code: hooks, regras, agentes, `settings.json`, `CLAUDE.md` por domínio | É o que transforma um repositório comum em um projeto pronto para agentes | [leandrosilvaferreira/claude-plugins-registry](https://github.com/leandrosilvaferreira/claude-plugins-registry) | Sem licença |
 | caveman | Respostas curtas no chat, sem perder precisão técnica | Menos tokens de saída e menos texto para ler | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
@@ -49,6 +49,17 @@ Todos vêm de [anthropics/claude-plugins-official](https://github.com/anthropics
 | --- | --- | --- | --- |
 | claude-mem | Guarda o que aconteceu nas sessões e traz de volta na seguinte. Tem recursos pagos opcionais | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Apache-2.0 |
 | obsidian | Skills para escrever notas, bases e canvas no formato do Obsidian | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | MIT |
+
+## `cerebro` — um segundo cérebro em Obsidian
+
+| Ferramenta | O que faz | Origem | Licença |
+| --- | --- | --- | --- |
+| cerebro | Memória de longo prazo entre projetos num vault Obsidian: põe o índice do vault em cada sessão, registra a sessão quando ela termina, barra o acesso direto aos arquivos do vault e o desenha como um mapa | Este repositório, [`plugins/cerebro`](../plugins/cerebro/) | MIT |
+| obsidian-mcp | O servidor MCP que o plugin declara. Lê e escreve no vault conferindo modelo, wikilink e slug. O `uvx` baixa o código, fixado por commit, quando o servidor sobe | [Swapo-Finance/obsidian-mcp](https://github.com/Swapo-Finance/obsidian-mcp) | MIT |
+
+Precisa do `uv` e do Node.js 18 ou mais novo. O Obsidian em si é opcional, porque o vault é
+Markdown puro. O plugin Extended Graph, da comunidade do Obsidian, também: o mapa o usa
+para fixar as notas na visão de grafo.
 
 ## `frontend` — interface e animação
 
@@ -94,7 +105,7 @@ O instalador confere estes programas com `--check` e instala os ausentes com `--
 | Claude Code | obrigatório | O agente e o gerenciador de plugins | [claude.com/claude-code](https://claude.com/claude-code) | Proprietária |
 | Node.js | recomendado | `npx skills` e hooks de vários plugins | [nodejs.org](https://nodejs.org) | MIT |
 | GitHub CLI | recomendado | Pull requests e publicação | [cli.github.com](https://cli.github.com) | MIT |
-| uv | recomendado | Roda servidores MCP escritos em Python | [astral-sh/uv](https://github.com/astral-sh/uv) | Apache-2.0 ou MIT |
+| uv | recomendado | Roda servidores MCP escritos em Python, como o do perfil `cerebro` | [astral-sh/uv](https://github.com/astral-sh/uv) | Apache-2.0 ou MIT |
 | RTK | recomendado | Compacta a saída de comandos comuns antes de chegar ao agente | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | Apache-2.0 |
 | Codex CLI | recomendado | Segundo agente, usado pelos perfis `codex` e `review` | [openai/codex](https://github.com/openai/codex) | Apache-2.0 |
 | Agent Browser | recomendado | Navegação real em `revisar-interface`; depois de instalar, rode `agent-browser install` para baixar o navegador | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 |
@@ -102,4 +113,3 @@ O instalador confere estes programas com `--check` e instala os ausentes com `--
 ## O que ficou de fora
 
 - **Graphify**, citado no curso que inspirou as skills: não faz parte do setup do autor. Instale à parte se quiser.
-- **Segundo cérebro em Obsidian** (hooks e servidor MCP): previsto como plugin `cerebro` numa próxima versão.
